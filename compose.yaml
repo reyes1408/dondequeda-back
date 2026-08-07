@@ -1,0 +1,17 @@
+services:
+  api:
+    build: .
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      DONDEQUEDA_HOST: 0.0.0.0
+      DONDEQUEDA_PORT: 8080
+      DONDEQUEDA_DB: /data/dondequeda.db
+    ports:
+      - "8080:8080"
+    volumes:
+      - dondequeda_data:/data
+
+volumes:
+  dondequeda_data:
